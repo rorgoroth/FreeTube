@@ -22,6 +22,46 @@ for (let i = 2; i < args.length; i++) {
       console.error(`Unsupported arch "${args[i]}". Supported: "x64", "arm64"`)
       process.exit(1)
   }
+<<<<<<< HEAD
+||||||| parent of 8ec2de25b (CUSTOM)
+
+  targets = Platform.MAC.createTarget(['DMG', 'zip', '7z'], arch)
+} else if (platform === 'win32') {
+  let arch = Arch.x64
+
+  if (args[2] === 'arm64') {
+    arch = Arch.arm64
+  }
+
+  targets = Platform.WINDOWS.createTarget(['nsis', 'zip', '7z', 'portable'], arch)
+} else if (platform === 'linux') {
+  let arch = Arch.x64
+
+  if (args[2] === 'arm64') {
+    arch = Arch.arm64
+  }
+
+  targets = Platform.LINUX.createTarget(['deb', 'zip', '7z', 'rpm', 'AppImage', 'pacman'], arch)
+=======
+
+  targets = Platform.MAC.createTarget(['DMG', 'zip', '7z'], arch)
+} else if (platform === 'win32') {
+  let arch = Arch.x64
+
+  if (args[2] === 'arm64') {
+    arch = Arch.arm64
+  }
+
+  targets = Platform.WINDOWS.createTarget(['nsis', 'portable'], arch)
+} else if (platform === 'linux') {
+  let arch = Arch.x64
+
+  if (args[2] === 'arm64') {
+    arch = Arch.arm64
+  }
+
+  targets = Platform.LINUX.createTarget(['deb', 'zip', '7z', 'rpm', 'AppImage', 'pacman'], arch)
+>>>>>>> 8ec2de25b (CUSTOM)
 }
 
 if (archSet.size === 0) {
